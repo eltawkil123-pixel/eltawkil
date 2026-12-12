@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التوكيل | رجالي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f6f2;
+  font-family: Cairo, sans-serif;
+}
+
+header {
+  background: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: #c49a52;
+}
+
+header a {
+  text-decoration: none;
+  color: black;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 30px 7%;
+}
+
+.product {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 15px;
+}
+
+.product img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.product h3,
+.product p,
+.product .price {
+  margin: 10px 15px;
+}
+
+.price {
+  color: #b38a43;
+  font-weight: bold;
+}
+
+.order {
+  display: block;
+  margin: 15px;
+  padding: 12px;
+  background: #171717;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+@media(max-width:700px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .product img {
+    height: 190px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">التو<span>كيل</span>
+<br>01007824582</br>
+</div>
+  <a href="index.html">العودة للرئيسية ←</a>
+</header>
+
+<h1>قسم الملابس الرجالي</h1>
+<p class="subtitle">اكتشف أحدث تشكيلات الرجالي</p>
+
+<div class="products">
+
+  <!-- المنتج الأول -->
+
+  <div class="product">
+    <img src="images/men1.jpg" alt="قميص رجالي">
+
+    <h3>قميص رجالي</h3>
+    <p>قميص أنيق بجودة عالية</p>
+    <div class="price">350 جنيه</div>
+
+    <a class="order"
+    href="https://wa.me/201007824582?text=عايز%20أطلب%20قميص%20رجالي"
+    target="_blank">
+    اطلب على واتساب
+    </a>
+  </div>
+
+  <!-- المنتج الثاني -->
+
+  <div class="product">
+    <img src="images/men2.jpg" alt="بنطلون رجالي">
+
+    <h3>بنطلون رجالي</h3>
+    <p>بنطلون بتصميم عصري</p>
+    <div class="price">450 جنيه</div>
+
+    <a class="order"
+    href="https://wa.me/201007824582?text=عايز%20أطلب%20بنطلون%20رجالي"
+    target="_blank">
+    اطلب على واتساب
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

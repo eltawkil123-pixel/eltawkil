@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التوكيل للملابس</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #f7f6f2;
+  color: #171717;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: #c49a52;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #c49a52;
+}
+
+/* HERO */
+
+.hero {
+  margin: 30px auto;
+  width: 90%;
+  min-height: 430px;
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, #000b, #0004),
+    url('images/hero.jpg') center/cover;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 55px;
+  line-height: 1.4;
+  font-weight: 900;
+}
+
+.hero p {
+  margin: 15px 0;
+  color: #ddd;
+}
+
+.btn {
+  display: inline-block;
+  background: #c49a52;
+  color: #111;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: 800;
+  margin-top: 15px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 40px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.section-title p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* CATEGORIES */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.category {
+  height: 150px;
+  display: flex;
+  align-items: end;
+  padding: 20px;
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  background-color: #555;
+  background-image: linear-gradient(0deg,#000b,transparent);
+}
+
+/* PRODUCTS */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #0001;
+}
+
+.product img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  display: block;
+  background: #eee;
+}
+
+.product-info {
+  padding: 18px;
+}
+
+.product-info h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.product-info p {
+  color: #777;
+  font-size: 13px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 12px 0;
+  color: #b38a43;
+}
+
+.order {
+  display: block;
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 11px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.order:hover {
+  background: #c49a52;
+  color: #111;
+}
+
+/* ABOUT */
+
+.about {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.about p {
+  color: #bbb;
+  margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #101010;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #20b95a;
+  color: white;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  z-index: 200;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+  nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 30px;
+    min-height: 350px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .product img {
+    height: 200px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h3 {
+    font-size: 14px;
+  }
+}
+
+@media(max-width: 380px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">التو<span>كيل</span>
+<br>01007824582</br>
+</div>
+
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#products">المنتجات</a>
+    <a href="#about">عن التوكيل</a>
+  </nav>
+
+  <a class="btn" href="https://wa.me/201007824582">
+    تواصل معنا
+  </a>
+</header>
+
+<!-- الرئيسية -->
+
+<div class="hero" id="home" class="category"
+       style="background-image:linear-gradient(0deg,#0009,transparent),url('images/abofares.jpg')">
+   <div>
+    <h1>ستايلك يبدأ<br>من التوكيل</h1>
+
+    <p>اكتشف أحدث الملابس واختار الستايل المناسب ليك</p>
+    <a href="#products" class="btn">اكتشف المنتجات</a>
+  </div>
+</div>
+
+<!-- الأقسام -->
+
+<section id="categories">
+
+  <div class="section-title">
+    <h2>أقسام التوكيل</h2>
+    <p>اختار القسم المناسب ليك</p>
+  </div>
+
+  <div class="categories">
+
+      <a href="men.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/men.jpg')">
+          رجالي
+      </a>
+
+      <a href="women.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/women.jpg')">
+          حريمي
+      </a>
+
+      <a href="kids.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/kids.jpg')">
+          أطفال
+      </a>
+
+      <a href="youth.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/youth.jpg')">
+          شبابي
+      </a>
+      <a href="youth.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/girl.jpg')">
+         بناتي
+      </a>
+      <a href="smallboy.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/smallboy.jpg')">
+          محير ولادي
+      </a>
+
+      <a href="smallgirl.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/smallgirl.jpg')">
+          محير بناتي
+      </a>
+
+      <a href="shose.html" class="category"
+         style="background-image:linear-gradient(0deg,#0009,transparent),url('images/shose.png')">
+          احذيه
+      </a>
+      <a href="shose.html" class="category"
+         style="background-image: linear-gradient(0deg,#0009,transparent),url('images/bag.jpeg')">
+          شنط
+      </a>
+      <a href="shose.html" class="category"
+         style="background-image: linear-gradient(0deg,#0009,transparent),url('images/printer.jpg')">
+          طباعه
+      </a>
+  </div>
+</section>
+
+<!-- المنتجات -->
+
+<section id="products">
+
+    <div class="section-title">
+        <h2>أحدث المنتجات</h2>
+        <p>اكتشف تشكيلتنا الجديدة</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="images/product1.jpg" alt="سوت">
+
+            <div class="product-info">
+                <h3>سوت</h3>
+                <p>سوت ميلتون خامه عاليه س</p>
+                <div class="price">
+                    <del>1100   جنيه</del><br>960  جنيه</br>
+                </div>
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز%20أطلب%20االسوت الابيض%20الأول"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- هودي بناتي ابيض -->
+
+        <div class="product">
+            <img src="images/product2.jpg" alt="هودي بناتي ">
+
+            <div class="product-info">
+                <h3>هودي بناتي </h3>
+                <p>هودي ميلتون خامه عاليه  متاح الوان ومقاسات</p>
+                <div class="price">
+                    <del>440  جنيه</del> <br> 290  جنيه</br>
+                </div>
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز%20أطلب%20الهودي البناتي الابيض%"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- سي تيرشت شبابي  -->
+
+        <div class="product">
+            <img src="images/product3.jpg" alt="سي تيرشت شبابي">
+
+            <div class="product-info">
+                <h3>سي تيرشت شبابي  متاح الوان ومقاسات</h3>
+                <p>سي تيرشت شبابي مبطن فرو خامه مستورد</p>
+                <div class="price"><del>700   جنيه</del><br>جنيه  590</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايو اطلب السس تيشرت الشبابي"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- عبايه هودي -->
+
+        <div class="product">
+            <img src="images/product4.jpg" alt="عبايه هودي">
+
+            <div class="product-info">
+                <h3>عبايه هودي</h3>
+                <p>عبايه هودي ميلتون مبطن قطن ضد الوبر  متاح الوان ومقاسات</p>
+                <div class="price">
+                    <del> 1280 جنيه</del><br>
+                    680   جنيه</br>
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب العبايه الهودي"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- بيجامه بناتي -->
+
+        <div class="product">
+            <img src="images/product5.jpg" alt="بيجامه">
+
+            <div class="product-info">
+                <h3>بيجامه بناتي</h3>
+                <p>بيجامه بناتي قطيفه مضلعه  متاح الوان ومقاسات</p>
+                <div class="price">
+                    <del>480   جنيه</del><br>500 جنيه</br>
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب البيجامه القطيفه المضلغه"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- سوت بناتي-->
+        <div class="product">
+            <img src="images/product6.png" alt="سوت بناتي ">
+
+            <div class="product-info">
+                <h3>سوت بناتي</h3>
+                <p>سوت بناتي خريفي بكم متاح الوان ومقاسات</p>
+                <div class="price">
+                    <del>580   جنيه </del><br> 380   جنيه</br>
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب السوت الخريفي الاسود"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- هودي او بنطلون اطفالي -->
+
+        <div class="product">
+            <img src="images/product7.jpg" alt="هودي">
+
+            <div class="product-info">
+                <h3>هودي ميلتون او <br>  بنطلون ميلتون </br></h3>
+                <p>هودي ميلتون او بنطلون ميلتون اي قطعه مقاسات 1,2</p>
+                <div class="price"><del>290   جنيه</del><br>145   جنيه</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب هودي ميلتون او بنطلون ميلتون اي قطعه مقاسات 1,2 "
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- تيشرت خريفي اطفالي  -->
+
+        <div class="product">
+            <img src="images/product8.png" alt="تيشرت خريفي">
+
+            <div class="product-info">
+                <h3>تيشرت خريفي</h3>
+                <p>تيشرت اطفالي خريفي بكم مقاسات من 4سنين ل12 سنه</p>
+                <div class="price"><del>290   جنيه</del><br> 175   جنيه</br> </div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب تيشرت الخريفي الاطفالي "
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+
+        <!-- تيشرت نص سوسته -->
+
+        <div class="product">
+            <img src="images/product9.jpg" alt="تيشرت نص سوسته">
+
+            <div class="product-info">
+                <h3>تيشرت نص سوسته</h3>
+                <p>  1,2,3تيشرت نص سوسته اطفالي مبطن قطيفه خام مستورد </p>
+                <div class="price"><del>480   جنيه</del><br>380   جنيه</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text-عايز اطلب التيشرت النص سوسته الاطفالي "
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- كوتشي بناتي -->
+
+        <div class="product">
+            <img src="images/product10.png" alt="كوتشي بناتي">
+
+            <div class="product-info">
+                <h3>كوتشي بناتي</h3>
+                <p>كوتشي بناتي </p>
+                <div class="price"><del>380   جنيه</del><br>220   جنيه</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز%20أطلب%20المنتج%20الثاني"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- عبايه هودي -->
+
+        <div class="product">
+            <img src="images/product11.jpg" alt="عبايه هودي">
+
+            <div class="product-info">
+                <h3>عبايه هودي</h3>
+                <p>عبايه هودي ميلتون مبطن قطن ضد الوبر  متاح الوان ومقاسات</p>
+                <div class="price">
+                    <del> 1280 جنيه</del><br>
+                    680   جنيه</br>
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب العبايه الهودي"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- فواحه الكترونيه -->
+
+        <div class="product">
+            <img src="images/product12.png" alt="فواحه الكترونيه">
+
+            <div class="product-info">
+                <h3>فواحه الكترونيه</h3>
+                <p>فواحه الكترونيه مستورد  بضمان</p>
+                <div class="price"><del>190    جنيه</del><br>110   جنيه</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب الفواحه  الالكترونيه"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+        <!-- ازدال حريمي -->
+
+        <div class="product">
+            <img src="images/product13.jpg" alt="ازدال حريمي">
+
+            <div class="product-info">
+                <h3>ازدال حريمي</h3>
+                <p>ازدال حريمي فوسكوز</p>
+                <div class="price">
+                    <del>190    جنيه</del><br>110    جنيه </br>
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب الازدال الحريمي"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+
+        <!-- تيشرت نص سوسته -->
+
+        <div class="product">
+            <img src="images/product14.jpg" alt="تيشرت نص سوسته">
+
+            <div class="product-info">
+                <h3>تيشرت نص سوسته</h3>
+                <p>  1,2,3تيشرت نص سوسته اطفالي مبطن قطيفه خام مستورد </p>
+                <div class="price"><del>480   جنيه</del><br>380   جنيه</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text-عايز اطلب التيشرت النص سوسته الاطفالي "
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+
+        <!-- شنطه حريمي  -->
+
+        <div class="product">
+            <img src="images/product15.jpeg" alt="شنطه حريمي">
+
+            <div class="product-info">
+                <h3>شنطه حريمي </h3>
+                <p>شنطه حريمي </p>
+                <div class="price"><del>220   جنيه</del><br>125   جنيه</br></div>
+
+                <a class="order"
+                   href="https://wa.me/201007824582?text=عايز اطلب الشنطه الحريمي"
+                   target="_blank">
+                    اطلب على واتساب
+                </a>
+            </div>
+        </div>
+
+</section>
+<!-- عن التوكيل -->
+
+<div class="about" id="about">
+  <h2>التوكيل - اختار ستايلك</h2>
+  <p>
+    بنقدم لك تشكيلة متنوعة من الملابس
+    علشان تلاقي الستايل اللي يناسبك.
+  </p>
+
+  <a href="https://wa.me/201007824582" class="btn">
+    تواصل معنا
+  </a>
+</div>
+
+<footer>
+  <h2>التوكيل</h2>
+  <p>للطلب والاستفسار: 01007824582</p>
+  <br>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/201007824582"
+   target="_blank">
+  ✆
+</a>
+
+</body>
+</html>
